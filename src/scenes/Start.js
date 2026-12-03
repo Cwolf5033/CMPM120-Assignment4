@@ -1,6 +1,8 @@
 import {playerSetup} from '../../assets/GameObjects/Player.js'
 import { playerHandler } from '../../assets/GameObjects/Player.js';
 import { createBlock  } from '../../assets/GameObjects/Block.js'
+import { createRadius } from '../../assets/GameObjects/Radius.js';
+import { RadiusUpdate } from '../../assets/GameObjects/Radius.js';
 export class Start extends Phaser.Scene {
 
     constructor() {
@@ -12,6 +14,7 @@ export class Start extends Phaser.Scene {
         this.load.image('player', 'assets/Sprites/kenney_pixel-platformer/Tiles/Characters/tile_0000.png')
         this.load.image('cursor', 'assets/Sprites/cursor.png')
         this.load.image('block', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0002.png')
+        this.load.image('radius', 'assets/Sprites/circle.png')
         this.background;
 
     }
@@ -20,12 +23,19 @@ export class Start extends Phaser.Scene {
         this.background = this.add.sprite(640, 320, 'background');
         this.last_time = 0;
 
+        //Block collider group
         this.blocks = this.add.group();
 
+
+        createRadius(this, 1100, 150, 'radius')
         createBlock(this, 600, 350, 'block', 0)
 
-        playerSetup(this, 'player', 'cursor');
+        playerSetup(this,600, 0, 'player', 'cursor');
 
+        
+
+
+        //Player input keys
         this.moveKeys = this.input.keyboard.addKeys({
             up: Phaser.Input.Keyboard.KeyCodes.W,
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -33,8 +43,9 @@ export class Start extends Phaser.Scene {
             right: Phaser.Input.Keyboard.KeyCodes.D
         });
 
-        this.debugGraphics = this.add.graphics();
-        this.aimLine = new Phaser.Geom.Line();
+        
+        this.debugGraphics = this.add.graphics(); //Creates graphics for debugging
+        this.aimLine = new Phaser.Geom.Line(); //Line used by player to attack towards cursor
         
 
     }
@@ -45,6 +56,7 @@ export class Start extends Phaser.Scene {
         this.last_time = time;
 
         playerHandler(this, this.player, dt, this.last_time, time);
+        RadiusUpdate(this, this.radius, dt);
         
     }
     

@@ -1,10 +1,10 @@
 import { damageBlock } from "./Block.js";
-export function playerSetup(scene, playerSprite, cursor)
+export function playerSetup(scene,x, y, playerSprite, cursor)
 {
     scene.cursor = scene.add.sprite(0,0, cursor);
     scene.cursor.scale = 3;
     scene.cursor.alpha = 0.5;
-    scene.player = scene.physics.add.sprite(0, 0, playerSprite);
+    scene.player = scene.physics.add.sprite(x, y, playerSprite);
     scene.player.body.setAllowGravity(false);
 
     //Player stats
@@ -14,7 +14,7 @@ export function playerSetup(scene, playerSprite, cursor)
     scene.player.attackWidth = .2;
     scene.player.attackHeight = 100;
     scene.player.damage = 1;
-    scene.player.weight = 0;
+    scene.player.weight = 50;
 
     scene.physics.add.existing(scene.player);
     scene.physics.add.collider(scene.player, scene.blocks);

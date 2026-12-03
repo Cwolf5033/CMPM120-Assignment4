@@ -1,19 +1,18 @@
 export function createBlock(scene, x, y, textureKey, blockLevel)
 {
+    //Initialize block
     var block = scene.physics.add.sprite(x, y, textureKey)
     block.body.setAllowGravity(false);
     block.setImmovable(true)
     block.health = 5 + blockLevel * 3
+    block.blockLevel = blockLevel
     scene.blocks.add(block)
 }
 
-export function handleBlock()
-{
-
-}
 
 export function damageBlock(scene, block, damage, player)
 {
+    //Take damage and either shake or destroy the block
     block.health -= damage;
     if(block.health <= 0)
     {
@@ -23,7 +22,9 @@ export function damageBlock(scene, block, damage, player)
             duration: 50,
             onComplete: () => {
                 block.destroy();
-                player.weight += blockLevel*2
+                console.log(player.weight)
+                player.weight += 1+block.blockLevel*2 //Increase the player's weight on destroy
+                console.log(player.weight)
             }
         })
         
