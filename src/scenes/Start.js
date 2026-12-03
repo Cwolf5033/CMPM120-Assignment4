@@ -1,5 +1,6 @@
 import {playerSetup} from '../../assets/GameObjects/Player.js'
 import { playerHandler } from '../../assets/GameObjects/Player.js';
+import { createBlock  } from '../../assets/GameObjects/Block.js'
 export class Start extends Phaser.Scene {
 
     constructor() {
@@ -9,6 +10,8 @@ export class Start extends Phaser.Scene {
     preload() {
         this.load.image('background', 'assets/bg.png');
         this.load.image('player', 'assets/Sprites/kenney_pixel-platformer/Tiles/Characters/tile_0000.png')
+        this.load.image('cursor', 'assets/Sprites/cursor.png')
+        this.load.image('block', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0002.png')
         this.background;
 
     }
@@ -16,7 +19,12 @@ export class Start extends Phaser.Scene {
     create() {
         this.background = this.add.sprite(640, 320, 'background');
         this.last_time = 0;
-        playerSetup(this, 'player');
+
+        this.blocks = this.add.group();
+
+        createBlock(this, 600, 350, 'block', 0)
+
+        playerSetup(this, 'player', 'cursor');
 
         this.moveKeys = this.input.keyboard.addKeys({
             up: Phaser.Input.Keyboard.KeyCodes.W,
@@ -25,13 +33,18 @@ export class Start extends Phaser.Scene {
             right: Phaser.Input.Keyboard.KeyCodes.D
         });
 
+        this.debugGraphics = this.add.graphics();
+        this.aimLine = new Phaser.Geom.Line();
+        
+
     }
 
     update(time) {
+        
         let dt = (time - this.last_time)/1000;
         this.last_time = time;
 
-        playerHandler(this, this.player);
+        playerHandler(this, this.player, dt, this.last_time, time);
         
     }
     

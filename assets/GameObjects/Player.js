@@ -1,14 +1,46 @@
-export function playerSetup(scene, playerSprite)
+import { damageBlock } from "./Block.js";
+export function playerSetup(scene, playerSprite, cursor)
 {
-    
-    scene.player = scene.physics.add.sprite(0, 0, playerSprite)
+    scene.cursor = scene.add.sprite(0,0, cursor);
+    scene.cursor.scale = 3;
+    scene.cursor.alpha = 0.5;
+    scene.player = scene.physics.add.sprite(0, 0, playerSprite);
     scene.player.body.setAllowGravity(false);
-    scene.player.playerSpeed = 50
+
+    //Player stats
+    scene.player.playerSpeed = 150;
+    scene.player.attackSpeed = 1000;
+    scene.player.lastHit = 0;
+    scene.player.attackWidth = .2;
+    scene.player.attackHeight = 100;
+    scene.player.damage = 1;
+    scene.player.weight = 0;
+
+    scene.physics.add.existing(scene.player);
+    scene.physics.add.collider(scene.player, scene.blocks);
+
+    
     
 }
 
-export function playerHandler(scene, player)
+export function playerHandler(scene, player, dt, lastTime, time)
 {
+    //Snap Cursor to player, and rotate to face mouse
+    scene.cursor.x = scene.player.x
+    scene.cursor.y = scene.player.y
+
+    const pointer = scene.input.activePointer;
+    let target = Phaser.Math.Angle.Between(
+        scene.cursor.x,
+        scene.cursor.y,
+        pointer.worldX,
+        pointer.worldY
+    ) + Math.PI/2;   
+    
+    scene.cursor.rotation = target;
+
+    
+
     //These 5 lines composite a movement vector from the set 
     //moveKeys in the scene
     let moveDirection = new Phaser.Math.Vector2();
@@ -18,6 +50,50 @@ export function playerHandler(scene, player)
     if(scene.moveKeys.up.isDown) moveDirection.y -= 1;
     if(scene.moveKeys.down.isDown) moveDirection.y += 1;
 
-    moveDirection.normalize().scale(player.playerSpeed);
+    moveDirection.normalize().scale(player.playerSpeed - player.weight);
     player.setVelocity(moveDirection.x, moveDirection.y)
+
+
+    
+    //Draw line to cursor
+    Phaser.Geom.Line.SetToAngle(
+        scene.aimLine,
+        player.x,
+        player.y,
+        target - Math.PI/2, //Cursor rotation angle from earlier
+        player.attackHeight
+    );
+
+    
+    //Check if the mouse is clicked
+    if(scene.input.activePointer.isDown && ((lastTime - player.lastHit >= player.attackSpeed)))
+    {
+        console.log("Attacking")
+        //set last attack time, so the blocks aren't constantly damaged
+        player.lastHit = time;
+        
+        
+        //Draw line to cursor for visualization
+        scene.debugGraphics.clear();
+        scene.debugGraphics.lineStyle(2, 0xff0000, 1);
+        scene.debugGraphics.strokeLineShape(scene.aimLine);
+
+
+        //Gets all block colliders overlapping line
+        const blockCols = scene.blocks.getChildren().filter(child => {
+            if(!child.active) return false;
+
+            const bounds = child.getBounds();
+            return Phaser.Geom.Intersects.LineToRectangle(scene.aimLine, bounds)
+        });
+        console.log(blockCols)
+
+        //Damages each found collider
+        blockCols.forEach((element, index, array) => {{
+            damageBlock(scene, element, player.damage, player)
+        }})
+
+
+        
+    }
 }
