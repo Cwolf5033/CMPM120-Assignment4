@@ -8,13 +8,14 @@ export function playerSetup(scene,x, y, playerSprite, cursor)
     scene.player.body.setAllowGravity(false);
 
     //Player stats
-    scene.player.playerSpeed = 150;
+    scene.player.playerSpeed = 300;
     scene.player.attackSpeed = 1000;
     scene.player.lastHit = 0;
     scene.player.attackWidth = .2;
     scene.player.attackHeight = 100;
     scene.player.damage = 1;
     scene.player.weight = 50;
+    scene.player.value = 0;
 
     scene.physics.add.existing(scene.player);
     scene.physics.add.collider(scene.player, scene.blocks);

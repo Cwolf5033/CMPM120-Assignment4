@@ -6,7 +6,7 @@ export function createRadius(scene, x, y, sprite)
     //Initialize the radius
     scene.radius = scene.add.sprite(x, y, sprite);
     scene.radius.scale = 10
-    scene.radius.ores = 0;
+    scene.radius.value = 0;
     scene.radius.rotateSpeed = Math.PI*5;
     
     
@@ -42,7 +42,7 @@ export function RadiusUpdate(scene, sprite, dt)
             rotateSpeed: Math.PI*500,
             yoyo: true
             })
-            sprite.ores += scene.player.weight;
+            sprite.value += scene.player.value;
             scene.player.weight = 0
             console.log(sprite.ores)
             console.log(scene.player.weight)

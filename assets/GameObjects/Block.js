@@ -1,11 +1,41 @@
-export function createBlock(scene, x, y, textureKey, blockLevel)
+export function createBlock(scene, x, y, textureKey, blockType, depth)
 {
     //Initialize block
     var block = scene.physics.add.sprite(x, y, textureKey)
     block.body.setAllowGravity(false);
     block.setImmovable(true)
-    block.health = 5 + blockLevel * 3
-    block.blockLevel = blockLevel
+    block.health = 5 + blockType * 3
+    block.blockLevel = blockType
+    block.depth = depth
+
+    switch(blockType) //Higher type is higher rarity
+    {
+        case 0:
+            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            break;
+        case 1:
+            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            break;
+        case 2:
+            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            break;
+        case 3:
+            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            break;
+        case 4:
+            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            break;
+        default: //Default block 
+            block.weight = 1;
+            block.value = 1; 
+            break;
+    }
+    
     scene.blocks.add(block)
 }
 
@@ -23,7 +53,8 @@ export function damageBlock(scene, block, damage, player)
             onComplete: () => {
                 block.destroy();
                 console.log(player.weight)
-                player.weight += 1+block.blockLevel*2 //Increase the player's weight on destroy
+                player.weight += block.weight
+                player.value += block.value
                 console.log(player.weight)
             }
         })

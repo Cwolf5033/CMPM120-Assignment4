@@ -3,6 +3,10 @@ import { playerHandler } from '../../assets/GameObjects/Player.js';
 import { createBlock  } from '../../assets/GameObjects/Block.js'
 import { createRadius } from '../../assets/GameObjects/Radius.js';
 import { RadiusUpdate } from '../../assets/GameObjects/Radius.js';
+import { StartCamera } from '../../assets/GameObjects/Camera.js';
+import { createPointer } from '../../assets/GameObjects/Pointer.js';
+import { updatePointer } from '../../assets/GameObjects/Pointer.js';
+
 export class Start extends Phaser.Scene {
 
     constructor() {
@@ -15,6 +19,7 @@ export class Start extends Phaser.Scene {
         this.load.image('cursor', 'assets/Sprites/cursor.png')
         this.load.image('block', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0002.png')
         this.load.image('radius', 'assets/Sprites/circle.png')
+        this.load.image('pointer', 'assets/Sprites/pointer.png')
         this.background;
 
     }
@@ -28,9 +33,10 @@ export class Start extends Phaser.Scene {
 
 
         createRadius(this, 1100, 150, 'radius')
-        createBlock(this, 600, 350, 'block', 0)
+        createBlock(this, 600, 350, 'block', -1,)
 
         playerSetup(this,600, 0, 'player', 'cursor');
+        createPointer(this, 'pointer');
 
         
 
@@ -47,7 +53,7 @@ export class Start extends Phaser.Scene {
         this.debugGraphics = this.add.graphics(); //Creates graphics for debugging
         this.aimLine = new Phaser.Geom.Line(); //Line used by player to attack towards cursor
         
-
+        StartCamera(this, this.player)
     }
 
     update(time) {
@@ -57,6 +63,9 @@ export class Start extends Phaser.Scene {
 
         playerHandler(this, this.player, dt, this.last_time, time);
         RadiusUpdate(this, this.radius, dt);
+        updatePointer(this, this.pointer)
+        this.input.activePointer.updateWorldPoint(this.cameras.main)
+        
         
     }
     
