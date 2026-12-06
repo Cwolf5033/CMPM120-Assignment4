@@ -33,8 +33,7 @@ export class Start extends Phaser.Scene {
 
 
         createRadius(this, 1100, 150, 'radius')
-        this.cave = this.newCave()
-        createBlock(this, 600, 350, 'block', -1,)
+        this.newCave()
 
         playerSetup(this,600, 0, 'player', 'cursor');
         createPointer(this, 'pointer');
@@ -70,11 +69,20 @@ export class Start extends Phaser.Scene {
     }
     
     newCave() {
-        this.generateLevel({"copper": 3, "silver": 30, "unobtainium": 7});
+        this.cave = this.generateLevel({"copper": 3, "silver": 30, "unobtainium": 7});
+        
+        for (let y = 0; y < this.cave.length; y++) {
+            for (let x = 0; x < this.cave[0].length; x++) {
+
+                createBlock(this, x * 16, y * 16, 'block', -1,)
+                
+            }
+        }
+        
     }
     
     
-    generateLevel(oreWeights, width = 50, depth = 50) {
+    generateLevel(oreWeights, width = 200, depth = 200) {
 
         const EXPANDRATE = 0.5
         const CHUNKCHANCE = 0.3
