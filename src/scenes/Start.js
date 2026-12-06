@@ -82,15 +82,15 @@ export class Start extends Phaser.Scene {
     }
     
     
-    generateLevel(oreWeights, width = 200, depth = 200) {
+    generateLevel(oreWeights, width = 100, depth = 200) {
 
-        const EXPANDRATE = 0.5
-        const CHUNKCHANCE = 0.3
-        const CHUNKCHANCEGROW = 0.2
-        const ORECHANCE = 0.4
-        const ORECHANCEGROW = 0.3
-        const STONE = "stone"
-        const BEDROCK = "bedrock"
+        const EXPANDRATE = 0.25 // 0-1 how fast does the cave get wider
+        const CHUNKCHANCE = 0.3 // 0-1 chance for chunk to have ores
+        const CHUNKCHANCEGROW = 0.2 // 0-1 additive chance to have ores based on depth
+        const ORECHANCE = 0.4 // 0-1 chance for each stone in the chunk to be ore
+        const ORECHANCEGROW = 0.3 // 0-1 additive chance based on depth again
+        const STONE = "stone" // name of the default block
+        const BEDROCK = "bedrock" // name of the unbreakable block
 
         // width should be a reasonably large number, preferably 10 or more
 
