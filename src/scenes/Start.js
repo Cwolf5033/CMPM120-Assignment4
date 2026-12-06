@@ -17,7 +17,9 @@ export class Start extends Phaser.Scene {
         this.load.image('background', 'assets/bg.png');
         this.load.image('player', 'assets/Sprites/kenney_pixel-platformer/Tiles/Characters/tile_0000.png')
         this.load.image('cursor', 'assets/Sprites/cursor.png')
-        this.load.image('block', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0002.png')
+        this.load.image('stone', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0004.png')
+        this.load.image('bedrock', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0018.png')
+        this.load.image('ore', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0012.png')
         this.load.image('radius', 'assets/Sprites/circle.png')
         this.load.image('pointer', 'assets/Sprites/pointer.png')
         this.background;
@@ -69,12 +71,12 @@ export class Start extends Phaser.Scene {
     }
     
     newCave() {
-        this.cave = this.generateLevel({"copper": 3, "silver": 30, "unobtainium": 7});
+        this.cave = this.generateLevel({'ore': 3, 'ore': 30, 'ore': 7});
         
         for (let y = 0; y < this.cave.length; y++) {
             for (let x = 0; x < this.cave[0].length; x++) {
 
-                createBlock(this, x * 16, y * 16, 'block', -1,)
+                createBlock(this, x * 16, y * 16, this.cave[x][y], -1,)
                 
             }
         }
@@ -82,9 +84,9 @@ export class Start extends Phaser.Scene {
     }
     
     
-    generateLevel(oreWeights, width = 100, depth = 200) {
+    generateLevel(oreWeights, width = 50, depth = 50) {
 
-        const EXPANDRATE = 0.25 // 0-1 how fast does the cave get wider
+        const EXPANDRATE = 0.5 // 0-1 how fast does the cave get wider
         const CHUNKCHANCE = 0.3 // 0-1 chance for chunk to have ores
         const CHUNKCHANCEGROW = 0.2 // 0-1 additive chance to have ores based on depth
         const ORECHANCE = 0.4 // 0-1 chance for each stone in the chunk to be ore

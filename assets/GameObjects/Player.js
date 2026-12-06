@@ -51,7 +51,11 @@ export function playerHandler(scene, player, dt, lastTime, time)
     if(scene.moveKeys.up.isDown) moveDirection.y -= 1;
     if(scene.moveKeys.down.isDown) moveDirection.y += 1;
 
-    moveDirection.normalize().scale(player.playerSpeed - player.weight);
+    if(player.playerSpeed - player.weight > 20)
+    {
+        moveDirection.normalize().scale(player.playerSpeed - player.weight);
+    }
+    else moveDirection.normalize().scale(20);
     player.setVelocity(moveDirection.x, moveDirection.y)
 
 

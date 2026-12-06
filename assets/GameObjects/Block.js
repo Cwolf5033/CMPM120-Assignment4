@@ -8,19 +8,22 @@ export function createBlock(scene, x, y, textureKey, blockType, depth)
     block.blockLevel = blockType
     block.depth = depth
 
-    switch(blockType) //Higher type is higher rarity
+    switch(textureKey) //Higher type is higher rarity
     {
-        case 0:
-            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
-            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+        case 'stone':
+            block.weight = 1; //Replace 0 with some algorithm to increase further into mine
+            block.value = 1; //Replace 0 with some algorithm to increase further into mine
+            block.health = 5;
             break;
-        case 1:
-            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
+        case 'bedrock':
+            block.weight = 500; //Replace 0 with some algorithm to increase further into mine
             block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            block.health = 999;
             break;
-        case 2:
-            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
-            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+        case 'ore':
+            block.weight = 5; //Replace 0 with some algorithm to increase further into mine
+            block.value = 5; //Replace 0 with some algorithm to increase further into mine
+            block.health = 10;
             break;
         case 3:
             block.weight = 0; //Replace 0 with some algorithm to increase further into mine
