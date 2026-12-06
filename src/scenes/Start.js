@@ -33,6 +33,7 @@ export class Start extends Phaser.Scene {
 
 
         createRadius(this, 1100, 150, 'radius')
+        this.cave = this.newCave()
         createBlock(this, 600, 350, 'block', -1,)
 
         playerSetup(this,600, 0, 'player', 'cursor');
@@ -66,7 +67,117 @@ export class Start extends Phaser.Scene {
         updatePointer(this, this.pointer)
         this.input.activePointer.updateWorldPoint(this.cameras.main)
         
-        
+    }
+    
+    newCave() {
+        this.generateLevel({"copper": 3, "silver": 30, "unobtainium": 7});
+    }
+    
+    
+    generateLevel(oreWeights, width = 50, depth = 50) {
+
+        const EXPANDRATE = 0.5
+        const CHUNKCHANCE = 0.3
+        const CHUNKCHANCEGROW = 0.2
+        const ORECHANCE = 0.4
+        const ORECHANCEGROW = 0.3
+        const STONE = "stone"
+        const BEDROCK = "bedrock"
+
+        // width should be a reasonably large number, preferably 10 or more
+
+        let oreTypes = [];
+        for (let index in oreWeights) {
+            oreTypes.push(index)
+        }
+
+        let cave = [];
+
+        let halfMark = Math.round(width * 0.5 - 0.5)
+
+        let edgeL = halfMark - 2; // position of the left edge of the cave at the start
+        let edgeR = halfMark + 2;
+
+        // generate stone
+        for (let layer = 0; layer < depth; layer++) {
+
+            let newLayer = [];
+
+            for (let index = 0; index < width; index++) {
+
+                if (edgeL > index || index == 0 || edgeR < index || index == width - 1 || layer == depth - 1) {
+                    newLayer.push(BEDROCK);
+                } else {
+                    newLayer.push(STONE);
+                }
+
+
+            }
+
+            // Slightly shift the edges with a bias towards going outwards
+            edgeL += Math.round(2*Math.random() - 1 - EXPANDRATE)
+            edgeR += Math.round(2*Math.random() - 1 + EXPANDRATE)
+
+            cave.push(newLayer);
+
+        }
+
+        // add ores
+        let chunkX = 1;
+        let chunkY = 1;
+        while (depth - 1 > chunkY) {
+
+            let chunkSize;
+
+            if (chunkY > 0.75 * depth) chunkSize = 4;
+            else if (chunkY > 0.5 * depth) chunkSize = 3;
+            else if (chunkY > 0.25 * depth) chunkSize = 2;
+            else chunkSize = 1;
+
+            if (Math.random() < CHUNKCHANCE + (CHUNKCHANCEGROW * chunkY / depth)) {
+
+                // fill out a chance table
+                let oreChoice = [];
+                for (let index in oreWeights) {
+                    for (let amount = 0; amount < oreWeights[index]; amount++) {
+                        oreChoice.push(index)
+                    }
+                }
+
+                // choose an ore
+                let ore = oreChoice[Math.floor(Math.random() * oreChoice.length)]
+
+                // for each space in the chunk, 50% chance to place an ore
+                for (let x = 0; x < chunkSize; x++) {
+                    for (let y = 0; y < chunkSize; y++) {
+                        if (Math.random() > ORECHANCE + (ORECHANCEGROW * chunkY / depth) && this.getBlock(cave, chunkY - y, chunkX - x) != BEDROCK) {
+                            this.setBlock(cave, chunkY - y, chunkX - x, ore)
+                        }
+                    }
+                }
+
+            }
+
+            chunkX += chunkSize;
+
+            if (chunkX > width + chunkSize) {
+
+                chunkX = 0;
+                chunkY += chunkSize;
+
+            }
+
+        }
+
+
+        return cave;
+
+    }
+    getBlock(cave, x, y) {
+        if (x >= 0 && y >= 0) return ((y < cave.length && x < cave[0].length) ? cave[y][x] : "");
+    }
+    setBlock(cave, x, y, newString) {
+        if (this.getBlock(cave, x, y)) cave[y][x] = newString;
     }
     
 }
