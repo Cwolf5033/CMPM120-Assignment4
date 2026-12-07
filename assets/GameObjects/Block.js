@@ -1,4 +1,4 @@
-export function createBlock(scene, x, y, textureKey, blockType, depth)
+export function createBlock(scene, x, y, textureKey, blockType, depth, arrayX, arrayY)
 {
     //Initialize block
     var block = scene.physics.add.sprite(x, y, textureKey)
@@ -6,7 +6,7 @@ export function createBlock(scene, x, y, textureKey, blockType, depth)
     block.setImmovable(true)
     block.health = 5 + blockType * 3
     block.blockLevel = blockType
-    block.depth = depth
+    block.deep = depth
 
     switch(textureKey) //Higher type is higher rarity
     {
@@ -40,6 +40,7 @@ export function createBlock(scene, x, y, textureKey, blockType, depth)
     }
     
     scene.blocks.add(block)
+    scene.caveObjs[arrayX][arrayY] = block;
 }
 
 

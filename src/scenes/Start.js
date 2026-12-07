@@ -35,10 +35,16 @@ export class Start extends Phaser.Scene {
 
 
         createRadius(this, 1100, 150, 'radius')
+
+        this.caveRows = 100;
+        this.caveCols = 100;
+        this.caveObjs = Array.from({length: this.caveRows}, () => Array(this.caveCols).fill(-1));
         this.newCave()
 
         playerSetup(this,600, 0, 'player', 'cursor');
         createPointer(this, 'pointer');
+
+        
 
         
 
@@ -56,6 +62,7 @@ export class Start extends Phaser.Scene {
         this.aimLine = new Phaser.Geom.Line(); //Line used by player to attack towards cursor
         
         StartCamera(this, this.player)
+        this.lastView = {startCol: -1, endCol: -1, startRow: -1, endRow: -1};
     }
 
     update(time) {
@@ -67,16 +74,85 @@ export class Start extends Phaser.Scene {
         RadiusUpdate(this, this.radius, dt);
         updatePointer(this, this.pointer)
         this.input.activePointer.updateWorldPoint(this.cameras.main)
-        
+
+
+        //camera culling
+        this.CullCamera();
+
+        //console.log(this.cameras.main.scrollX)
+        //console.log(this.cameras.main.scrollY)
+
+
+    }
+
+    CullCamera()
+    {
+        const cam = this.cameras.main;
+        const view = cam.worldView;
+        const buffer = 2;
+        const rows = this.caveObjs.length
+        const cols = this.caveObjs[0].lengthß;
+
+        const startCol = Math.max(0, Math.floor(view.x / 16) - buffer);
+        const endCol = Math.min(cols - 1, Math.ceil(view.right / 16) + buffer);
+        const startRow = Math.max(0, Math.floor(view.y / 16) - buffer);
+        const endRow = Math.min(rows - 1, Math.ceil(view.bottom / 16) + buffer);
+
+
+        //console.log('View:', view.x, view.y, 'Cols:', startCol, endCol, 'Rows:', startRow, endRow);
+        //const testTile = this.caveObjs[startRow]?.[startCol];
+        //console.log('Test Tile:', testTile ? { x: testTile.x, y: testTile.y, vis: testTile.visible } : 'UNDEFINED');
+
+        console.log('Cam scroll:', cam.scrollX, cam.scrollY, 'WorldView:', view.x, view.y);
+
+        if(startCol == this.lastView.startCol &&
+            startRow == this.lastView.startRow &&
+            endCol == this.lastView.endCol &&
+            endRow == this.lastView.endRow)
+        {
+            return;
+        }
+
+        for(let y = this.lastView.startRow; y <= this.lastView.endRow; y++)
+        {
+            for(let x = this.lastView.startCol; x <= this.lastView.endCol; x++)
+            {
+                if(y>=0 && x>=0 && (y < startRow || y > endRow || x < startCol || x > endCol))
+                {
+                    const obj = this.caveObjs[y][x];
+                    if(obj!=-1) {
+                        //console.log(obj);
+                        obj.setVisible(false).setActive(false);
+                        if(obj.body) obj.body.enable = false;
+                    }
+                }
+            }
+        }
+
+        for(let y = startRow; y <= endRow; y++)
+        {
+            for(let x = startCol; x <= endCol; x++)
+            {
+                const obj = this.caveObjs[y][x];
+                if(obj && obj != -1)
+                {
+                    //console.log("Visible object");
+                    obj.setVisible(true).setActive(true);
+                    if(obj.body) obj.body.enable = true;
+                }
+            }
+        }
+
+        this.lastView = { startCol, endCol, startRow, endRow};
     }
     
     newCave() {
-        this.cave = this.generateLevel({'ore': 3, 'ore': 30, 'ore': 7});
+        this.cave = this.generateLevel({'ore': 3, 'ore': 3, 'ore': 7});
         
         for (let y = 0; y < this.cave.length; y++) {
-            for (let x = 0; x < this.cave[0].length; x++) {
+            for (let x = 0; x < this.cave.length; x++) {
 
-                createBlock(this, x * 16, y * 16, this.cave[x][y], -1,)
+                createBlock(this, x * 16, y * 16, this.cave[y][x], -1, -1, y, x);
                 
             }
         }
@@ -84,7 +160,7 @@ export class Start extends Phaser.Scene {
     }
     
     
-    generateLevel(oreWeights, width = 50, depth = 50) {
+    generateLevel(oreWeights, width = this.caveCols, depth = this.caveRows) {
 
         const EXPANDRATE = 0.5 // 0-1 how fast does the cave get wider
         const CHUNKCHANCE = 0.3 // 0-1 chance for chunk to have ores
@@ -191,3 +267,6 @@ export class Start extends Phaser.Scene {
     }
     
 }
+
+
+
