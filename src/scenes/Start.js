@@ -6,6 +6,8 @@ import { RadiusUpdate } from '../../assets/GameObjects/Radius.js';
 import { StartCamera } from '../../assets/GameObjects/Camera.js';
 import { createPointer } from '../../assets/GameObjects/Pointer.js';
 import { updatePointer } from '../../assets/GameObjects/Pointer.js';
+import { UpdateText } from '../../assets/GameObjects/Text.js';
+import { CreateUIText } from '../../assets/GameObjects/Text.js';
 
 export class Start extends Phaser.Scene {
 
@@ -14,7 +16,7 @@ export class Start extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('background', 'assets/bg.png');
+        //this.load.image('background', 'assets/bg.png');
         this.load.image('player', 'assets/Sprites/kenney_pixel-platformer/Tiles/Characters/tile_0000.png')
         this.load.image('cursor', 'assets/Sprites/cursor.png')
         this.load.image('stone', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0004.png')
@@ -27,14 +29,16 @@ export class Start extends Phaser.Scene {
     }
 
     create() {
-        this.background = this.add.sprite(640, 320, 'background');
+        //this.background = this.add.sprite(640, 320, 'background');
         this.last_time = 0;
+
+        this.timeLeft = 120;
 
         //Block collider group
         this.blocks = this.add.group();
 
 
-        createRadius(this, 1100, 150, 'radius')
+        createRadius(this, 800, -200, 'radius')
 
         this.caveRows = 100;
         this.caveCols = 100;
@@ -43,6 +47,7 @@ export class Start extends Phaser.Scene {
 
         playerSetup(this,600, 0, 'player', 'cursor');
         createPointer(this, 'pointer');
+        CreateUIText(this);
 
         
 

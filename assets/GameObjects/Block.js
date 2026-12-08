@@ -1,3 +1,4 @@
+import { UpdateText } from "./Text.js";
 export function createBlock(scene, x, y, textureKey, blockType, depth, arrayX, arrayY)
 {
     //Initialize block
@@ -61,6 +62,7 @@ export function damageBlock(scene, block, damage, player)
                 player.value += block.value
                 console.log(player.weight)
                 scene.break(block.x / 16, block.y / 16) // stupid hardcoding, please fix
+                UpdateText(scene, player, scene.radius);
             }
         })
         

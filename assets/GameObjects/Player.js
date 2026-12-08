@@ -16,6 +16,7 @@ export function playerSetup(scene,x, y, playerSprite, cursor)
     scene.player.damage = 1;
     scene.player.weight = 50;
     scene.player.value = 0;
+   
 
     scene.physics.add.existing(scene.player);
     scene.physics.add.collider(scene.player, scene.blocks);

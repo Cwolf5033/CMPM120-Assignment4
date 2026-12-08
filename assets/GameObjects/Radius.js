@@ -1,6 +1,7 @@
 
 //It's not clear but this script creates the radius where the player deposits
 //their ore, and tracks how much is stored
+import { UpdateText } from "./Text.js";
 export function createRadius(scene, x, y, sprite)
 {
     //Initialize the radius
@@ -44,8 +45,10 @@ export function RadiusUpdate(scene, sprite, dt)
             })
             sprite.value += scene.player.value;
             scene.player.weight = 0
+            scene.player.value = 0
             console.log(sprite.ores)
             console.log(scene.player.weight)
+            UpdateText(scene, scene.player, scene.radius);
 
         }
         
