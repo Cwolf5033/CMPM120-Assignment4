@@ -73,7 +73,7 @@ export function playerHandler(scene, player, dt, lastTime, time)
     //Check if the mouse is clicked
     if(scene.input.activePointer.isDown && ((lastTime - player.lastHit >= player.attackSpeed)))
     {
-        console.log("Attacking")
+        //.log("Attacking")
         //set last attack time, so the blocks aren't constantly damaged
         player.lastHit = time;
         
@@ -91,7 +91,7 @@ export function playerHandler(scene, player, dt, lastTime, time)
             const bounds = child.getBounds();
             return Phaser.Geom.Intersects.LineToRectangle(scene.aimLine, bounds)
         });
-        console.log(blockCols)
+        //console.log(blockCols)
 
         //Damages each found collider
         blockCols.forEach((element, index, array) => {{

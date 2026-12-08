@@ -1,46 +1,46 @@
 export function createBlock(scene, x, y, textureKey, blockType, depth, arrayX, arrayY)
 {
     //Initialize block
-    var block = scene.physics.add.sprite(x, y, textureKey)
-    block.body.setAllowGravity(false);
-    block.setImmovable(true)
-    block.health = 5 + blockType * 3
-    block.blockLevel = blockType
-    block.deep = depth
+    let newBlock = scene.physics.add.sprite(x, y, textureKey)
+    newBlock.body.setAllowGravity(false);
+    newBlock.setImmovable(true)
+    newBlock.health = 5 + blockType * 3
+    newBlock.blockLevel = blockType
+    newBlock.deep = depth
 
     switch(textureKey) //Higher type is higher rarity
     {
         case 'stone':
-            block.weight = 1; //Replace 0 with some algorithm to increase further into mine
-            block.value = 1; //Replace 0 with some algorithm to increase further into mine
-            block.health = 5;
+            newBlock.weight = 1; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 1; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 5;
             break;
         case 'bedrock':
-            block.weight = 500; //Replace 0 with some algorithm to increase further into mine
-            block.value = 0; //Replace 0 with some algorithm to increase further into mine
-            block.health = 999;
+            newBlock.weight = 500; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 0; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 999;
             break;
         case 'ore':
-            block.weight = 5; //Replace 0 with some algorithm to increase further into mine
-            block.value = 5; //Replace 0 with some algorithm to increase further into mine
-            block.health = 10;
+            newBlock.weight = 5; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 5; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 10;
             break;
         case 3:
-            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
-            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            newBlock.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 0; //Replace 0 with some algorithm to increase further into mine
             break;
         case 4:
-            block.weight = 0; //Replace 0 with some algorithm to increase further into mine
-            block.value = 0; //Replace 0 with some algorithm to increase further into mine
+            newBlock.weight = 0; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 0; //Replace 0 with some algorithm to increase further into mine
             break;
         default: //Default block 
-            block.weight = 1;
-            block.value = 1; 
+            newBlock.weight = 1;
+            newBlock.value = 1; 
             break;
     }
     
-    scene.blocks.add(block)
-    scene.caveObjs[arrayX][arrayY] = block;
+    scene.blocks.add(newBlock)
+    scene.caveObjs[arrayY][arrayX] = newBlock;
 }
 
 
@@ -60,6 +60,7 @@ export function damageBlock(scene, block, damage, player)
                 player.weight += block.weight
                 player.value += block.value
                 console.log(player.weight)
+                scene.break(block.x / 16, block.y / 16) // stupid hardcoding, please fix
             }
         })
         
