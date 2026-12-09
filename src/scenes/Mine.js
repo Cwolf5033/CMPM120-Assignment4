@@ -20,9 +20,15 @@ export class Mine extends Phaser.Scene {
         //this.load.image('background', 'assets/bg.png');
         this.load.image('player', 'assets/Sprites/kenney_pixel-platformer/Tiles/Characters/tile_0000.png')
         this.load.image('cursor', 'assets/Sprites/cursor.png')
-        this.load.image('stone', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0004.png')
-        this.load.image('bedrock', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0018.png')
-        this.load.image('ore', 'assets/Sprites/kenney_pixel-platformer/Tiles/tile_0012.png')
+        this.load.image('stone0', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile306.png');
+        this.load.image('stone1', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile307.png');
+        this.load.image('stone2', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile308.png');
+        this.load.image('stone3', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile309.png');
+        this.load.image('stone4', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile310.png');
+        this.load.image('bedrock', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile341.png')
+        this.load.image('coal', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile300.png');
+        this.load.image('iron', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile301.png');
+        this.load.image('gold', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile329.png');
         this.load.image('radius', 'assets/Sprites/circle.png')
         this.load.image('pointer', 'assets/Sprites/pointer.png')
         this.background;
@@ -108,18 +114,27 @@ export class Mine extends Phaser.Scene {
         if(scene.radius.value >= scene.quota)
         {
             scene.timeLeft = 120;
-            scene.quota *= 2;
+            scene.quota = Math.round(scene.quota * 1.2);
         }
     }
     
     
     newCave() {
-        this.cave = this.generateLevel({'ore': 7}, this.caveCols, this.caveRows);
+        this.cave = this.generateLevel({'coal': 15, 'iron': 10, 'gold': 5}, this.caveCols, this.caveRows);
         
         for (let x = 0; x < this.cave.length; x++) {
 
-            createBlock(this, x * 16, 0, this.cave[0][x], -1, -1, x, 0);
+            createBlock(this, x * 16, 0, this.cave[0][x], -1, x, 0);
             
+        }
+        
+        for (let i = 1; i < 25; i++) {
+            createBlock(this, 0, i * -16, 'bedrock', -1, -1, -1);
+            createBlock(this, 16 * this.caveRows - 16, i * -16, 'bedrock', -1, -1, -1);
+        }
+        
+        for (let i = 0; i < this.caveCols; i++) {
+            createBlock(this, i * 16, -25 * 16, 'bedrock', -1, -1, -1);
         }
         
     }
@@ -148,7 +163,7 @@ export class Mine extends Phaser.Scene {
             console.log(x)
             console.log(this.caveObjs[y])
             if (this.caveObjs[y][x] === -1) {
-                createBlock(this, x * 16, y * 16, this.cave[y][x], -1, -1, x, y);
+                createBlock(this, x * 16, y * 16, this.cave[y][x], -1, x, y);
             }
             
         } else {
@@ -156,6 +171,11 @@ export class Mine extends Phaser.Scene {
             this.revealAround(x + 1, y, alreadyChecked);
             this.revealAround(x, y - 1, alreadyChecked);
             this.revealAround(x, y + 1, alreadyChecked);
+
+            this.revealAround(x - 1, y - 1, alreadyChecked);
+            this.revealAround(x + 1, y + 1, alreadyChecked);
+            this.revealAround(x + 1, y - 1, alreadyChecked);
+            this.revealAround(x - 1, y + 1, alreadyChecked);
         }
     }
 
