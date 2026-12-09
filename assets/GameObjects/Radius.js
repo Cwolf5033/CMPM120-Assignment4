@@ -29,7 +29,7 @@ export function RadiusUpdate(scene, sprite, dt)
 
     scene.debugGraphics.lineStyle(2, 0x00ff00, 1);
     //scene.debugGraphics.strokeRect(sprite.x, sprite.y, sprite.x+radius, sprite.y);
-    scene.debugGraphics.lineBetween(sprite.x, sprite.y, sprite.x+radius, sprite.y);
+    //scene.debugGraphics.lineBetween(sprite.x, sprite.y, sprite.x+radius, sprite.y);
     if(distance <= radius)
     {
 

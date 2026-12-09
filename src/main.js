@@ -1,4 +1,6 @@
-import { Start } from './scenes/Start.js';
+import { Mine } from './scenes/Mine.js';
+import { GameOver } from './scenes/GameOver.js';
+import { MainMenu } from './scenes/MainMenu.js';
 
 const config = {
     type: Phaser.AUTO,
@@ -10,7 +12,9 @@ const config = {
     backgroundColor: '#000000',
     pixelArt: false,
     scene: [
-        Start
+        MainMenu,
+        Mine,
+        GameOver
     ],
     pixelArt: true,
     scale: {

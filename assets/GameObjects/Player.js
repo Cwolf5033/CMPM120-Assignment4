@@ -14,7 +14,7 @@ export function playerSetup(scene,x, y, playerSprite, cursor)
     scene.player.attackWidth = .2;
     scene.player.attackHeight = 100;
     scene.player.damage = 1;
-    scene.player.weight = 50;
+    scene.player.weight = 0;
     scene.player.value = 0;
    
 

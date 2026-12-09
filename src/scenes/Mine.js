@@ -8,11 +8,12 @@ import { createPointer } from '../../assets/GameObjects/Pointer.js';
 import { updatePointer } from '../../assets/GameObjects/Pointer.js';
 import { UpdateText } from '../../assets/GameObjects/Text.js';
 import { CreateUIText } from '../../assets/GameObjects/Text.js';
+import { GameOver } from './GameOver.js';
 
-export class Start extends Phaser.Scene {
+export class Mine extends Phaser.Scene {
 
     constructor() {
-        super('Start');
+        super('Mine');
     }
 
     preload() {
@@ -29,10 +30,14 @@ export class Start extends Phaser.Scene {
     }
 
     create() {
+        this.cameras.main.fadeIn(1000, 0, 0, 0)
+        
+
         //this.background = this.add.sprite(640, 320, 'background');
         this.last_time = 0;
+        this.quota = 10;
 
-        this.timeLeft = 120;
+        
 
         //Block collider group
         this.blocks = this.add.group();
@@ -45,7 +50,7 @@ export class Start extends Phaser.Scene {
         this.caveObjs = Array.from({length: this.caveRows}, () => Array(this.caveCols).fill(-1));
         this.newCave()
 
-        playerSetup(this,600, 0, 'player', 'cursor');
+        playerSetup(this,800, -200, 'player', 'cursor');
         createPointer(this, 'pointer');
         CreateUIText(this);
 
@@ -68,6 +73,18 @@ export class Start extends Phaser.Scene {
         
         StartCamera(this, this.player)
         this.lastView = {startCol: -1, endCol: -1, startRow: -1, endRow: -1};
+
+        this.timeLeft = 120;
+        this.countdown = this.time.addEvent({
+            delay: 1000,
+            callback: this.timerTick,
+            args: [this],
+            callbackScope: this,
+            loop: true
+        })
+
+
+        
     }
 
     update(time) {
@@ -79,12 +96,22 @@ export class Start extends Phaser.Scene {
         RadiusUpdate(this, this.radius, dt);
         updatePointer(this, this.pointer)
         this.input.activePointer.updateWorldPoint(this.cameras.main)
+        this.checkQuota(this)
 
         //console.log(this.cameras.main.scrollX)
         //console.log(this.cameras.main.scrollY)
 
 
     }
+    checkQuota(scene)
+    {
+        if(scene.radius.value >= scene.quota)
+        {
+            scene.timeLeft = 120;
+            scene.quota *= 2;
+        }
+    }
+    
     
     newCave() {
         this.cave = this.generateLevel({'ore': 7}, this.caveCols, this.caveRows);
@@ -130,6 +157,16 @@ export class Start extends Phaser.Scene {
             this.revealAround(x, y - 1, alreadyChecked);
             this.revealAround(x, y + 1, alreadyChecked);
         }
+    }
+
+    timerTick(scene)
+    {
+        scene.timeLeft -= 1;
+        if(scene.timeLeft <= 0) {
+            this.registry.set('Score', this.radius.value)
+            this.scene.start('GameOver')
+        }
+        UpdateText(scene, scene.player, scene.radius);
     }
     
     
