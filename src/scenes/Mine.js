@@ -44,7 +44,7 @@ export class Mine extends Phaser.Scene {
 
         //this.background = this.add.sprite(640, 320, 'background');
         this.last_time = 0;
-        this.quota = 10;
+        this.quota = 50;
 
         
 
@@ -172,7 +172,7 @@ export class Mine extends Phaser.Scene {
         if(scene.radius.value >= scene.quota)
         {
             scene.timeLeft = 120;
-            scene.quota = Math.round(scene.quota * 1.2);
+            scene.quota = Math.round((scene.quota + 50)*1.05);
         }
     }
     
