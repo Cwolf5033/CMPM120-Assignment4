@@ -49,7 +49,7 @@ export class Mine extends Phaser.Scene {
         this.blocks = this.add.group();
 
 
-        createRadius(this, 800, -200, 'radius')
+        createRadius(this, 1100, -200, 'radius')
 
         this.caveRows = 100;
         this.caveCols = 100;
@@ -88,8 +88,63 @@ export class Mine extends Phaser.Scene {
             callbackScope: this,
             loop: true
         })
-
-
+        
+        // Putting upgrade buttons in the same class because I'm lazy welp
+        this.buttons = [
+            {
+                'type': 'upgrade attack speed',
+                'cost': 30,
+                'cost scaling': 2,
+                'amount': 0.9,
+                'limit': 10
+            },
+            {
+                'type': 'upgrade damage',
+                'cost': 50,
+                'cost scaling': 1.5,
+                'amount': 1.5,
+                'limit': 999
+            },
+            {
+                'type': 'upgrade speed',
+                'cost': 15,
+                'cost scaling': 1.5,
+                'amount': 1.15,
+                'limit': 10
+            }
+        ]
+        
+        let posX = 400;
+        let posY = -250;
+        for (let i of this.buttons) {
+            i['button'] = this.add.text(posX, posY, i['type'] + ": " + i['cost']).setInteractive().on('pointerdown', () => this.buyUpgrade(i));
+            posY += 50;
+        }
+    }
+    buyUpgrade(upgrade) {
+        
+        if (this.radius.value < upgrade['cost']) return;
+        
+        this.radius.value -= upgrade['cost'];
+        
+        switch (upgrade['type']) {
+            case 'upgrade attack speed':
+                this.player.attackSpeed *= upgrade['amount'];
+                break;
+            case 'upgrade damage':
+                this.player.damage *= upgrade['amount'];
+                break;
+            case 'upgrade speed':
+                this.player.playerSpeed = Math.round(this.player.playerSpeed * upgrade['amount']);
+                break;
+        }
+        upgrade['cost'] = Math.round(upgrade['cost'] * upgrade['cost scaling']);
+        upgrade['limit'] -= 1;
+        if (upgrade['limit'] <= 0) {
+            upgrade['button'].destroy();
+        } else {
+            upgrade['button'].text = upgrade['type'] + ": " + upgrade['cost']
+        }
         
     }
 

@@ -54,7 +54,7 @@ export function playerHandler(scene, player, dt, lastTime, time)
 
     if(player.playerSpeed - player.weight > 20)
     {
-        moveDirection.normalize().scale(player.playerSpeed - player.weight);
+        moveDirection.normalize().scale(Math.max(1000 * Math.tanh((player.playerSpeed - player.weight)/1000), 40));
     }
     else moveDirection.normalize().scale(20);
     player.setVelocity(moveDirection.x, moveDirection.y)
