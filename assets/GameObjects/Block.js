@@ -48,8 +48,8 @@ export function createBlock(scene, x, y, textureKey, blockType, arrayX, arrayY)
             break;
         case 'amber':
             newBlock.weight = 300; //Replace 0 with some algorithm to increase further into mine
-            newBlock.value = 100; //Replace 0 with some algorithm to increase further into mine
-            newBlock.health = 30;
+            newBlock.value = 150; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 100;
             break;
         default: //Default block 
             newBlock.weight = 1;
