@@ -28,7 +28,10 @@ export class Mine extends Phaser.Scene {
         this.load.image('bedrock', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile341.png')
         this.load.image('coal', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile300.png');
         this.load.image('iron', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile301.png');
-        this.load.image('gold', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile329.png');
+        this.load.image('amber', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile329.png');
+        this.load.image('dust', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile330.png');
+        this.load.image('amethyst', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile358.png');
+        this.load.image('gold', 'assets/Sprites/roguelikeDungeon_transparent-ezgif-split/tile359.png');
         this.load.image('radius', 'assets/Sprites/circle.png')
         this.load.image('pointer', 'assets/Sprites/pointer.png')
         this.background;
@@ -175,7 +178,7 @@ export class Mine extends Phaser.Scene {
     
     
     newCave() {
-        this.cave = this.generateLevel({'coal': 15, 'iron': 10, 'gold': 5}, this.caveCols, this.caveRows);
+        this.cave = this.generateLevel({'coal': 15, 'iron': 10, 'gold': 5, 'dust': 5, 'amethyst': 3, 'amber': 1}, this.caveCols, this.caveRows);
         
         for (let x = 0; x < this.cave.length; x++) {
 

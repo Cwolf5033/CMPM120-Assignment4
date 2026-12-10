@@ -24,17 +24,32 @@ export function createBlock(scene, x, y, textureKey, blockType, arrayX, arrayY)
         case 'coal':
             newBlock.weight = 25; //Replace 0 with some algorithm to increase further into mine
             newBlock.value = 5; //Replace 0 with some algorithm to increase further into mine
-            newBlock.health = 6;
+            newBlock.health = 8;
             break;
         case 'iron':
             newBlock.weight = 40; //Replace 0 with some algorithm to increase further into mine
             newBlock.value = 10; //Replace 0 with some algorithm to increase further into mine
-            newBlock.health = 10;
+            newBlock.health = 12;
             break;
         case 'gold':
             newBlock.weight = 100; //Replace 0 with some algorithm to increase further into mine
-            newBlock.value = 50; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 40; //Replace 0 with some algorithm to increase further into mine
             newBlock.health = 8;
+            break;
+        case 'dust':
+            newBlock.weight = 1; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 5; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 6;
+            break;
+        case 'amethyst':
+            newBlock.weight = 20; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 30; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 10;
+            break;
+        case 'amber':
+            newBlock.weight = 300; //Replace 0 with some algorithm to increase further into mine
+            newBlock.value = 100; //Replace 0 with some algorithm to increase further into mine
+            newBlock.health = 30;
             break;
         default: //Default block 
             newBlock.weight = 1;
