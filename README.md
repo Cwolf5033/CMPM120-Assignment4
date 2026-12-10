@@ -12,4 +12,4 @@ Shop: 2.5/3 pts, works and functions as intended, but is poorly polished
 Gameplay Loop: 4/4 pts, gameplay quota increases in a meaningful but not overwhelming way.
 
 # Special Features
-The ores are generated in veins, and become more populous further into the mine.
+The ores are generated in veins, and become more populous further into the mine, and occasional unbreakable blobs.
