@@ -113,7 +113,7 @@ export class Mine extends Phaser.Scene {
                 'cost': 15,
                 'cost scaling': 1.5,
                 'amount': 1.15,
-                'limit': 10
+                'limit': 20
             }
         ]
         
