@@ -99,7 +99,7 @@ export class Mine extends Phaser.Scene {
                 'cost': 30,
                 'cost scaling': 2,
                 'amount': 0.9,
-                'limit': 10
+                'limit': 12
             },
             {
                 'type': 'upgrade damage',
@@ -113,7 +113,7 @@ export class Mine extends Phaser.Scene {
                 'cost': 15,
                 'cost scaling': 1.5,
                 'amount': 1.15,
-                'limit': 20
+                'limit': 30
             }
         ]
         
@@ -342,6 +342,16 @@ export class Mine extends Phaser.Scene {
             }
 
         }
+        
+        // add bedrock blobs
+        
+        for (let y = 0; y < depth; y++) {
+            for (let x = 0; x < width; x++) {
+                if (cave[y][x] === STONE && Math.random() < 0.003) {
+                    this.expandBlob(cave, x, y, BEDROCK)
+                }
+            }
+        }
 
 
         return cave;
@@ -352,6 +362,22 @@ export class Mine extends Phaser.Scene {
     }
     setBlock(cave, x, y, newString) {
         if (this.getBlock(cave, x, y)) cave[y][x] = newString;
+    }
+    expandBlob(cave, x, y, bedrock, alreadyChecked = []) {
+        for (let i = 0; i < alreadyChecked.length; i++) {
+            if (alreadyChecked[i][0] === x && alreadyChecked[i][1] === y) {
+                return;
+            }
+        }
+        alreadyChecked.push([x, y]);
+        this.setBlock(cave, x, y, bedrock);
+        
+        if (Math.random() < 0.65) return;
+        
+        this.expandBlob(cave, x + 1, y, bedrock, alreadyChecked);
+        this.expandBlob(cave, x - 1, y, bedrock, alreadyChecked);
+        this.expandBlob(cave, x, y + 1, bedrock, alreadyChecked);
+        this.expandBlob(cave, x, y - 1, bedrock, alreadyChecked);
     }
     
 }
